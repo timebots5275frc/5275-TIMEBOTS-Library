@@ -16,6 +16,10 @@ public class Constants {
         
     }
 
+    public static final class PigeonConstants {
+      public static final int PIGEON_CAN_ID = 6;
+    }
+
     //#region Controller Constants
     public static final class ControllerConstants {
       public static final int XBOX_CONTROLLER_PORT = 0;

@@ -18,6 +18,7 @@ import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.JoystickButton;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 import frc.robot.Constants.InputConstants;
+import frc.robot.Constants.PigeonConstants;
 import frc.robot.Constants.TankDriveConstants;
 import frc.robot.Commands.SetState;
 import frc.robot.Commands.Drive.TankDrive.TankDriveCommand;
@@ -57,7 +58,7 @@ public class RobotContainer {
 
     buttonBoard = new GenericHID(InputConstants.BUTTON_BOARD_PORT);
     input = new Input(joystick, xboxController);
-    gyro = new Pigeon2(6); //obviouslly set the id to something else
+    gyro = new Pigeon2(PigeonConstants.PIGEON_CAN_ID); //obviouslly set the id to something else
 
     tankDriveSubsystem = new TankDriveSubsystem();
     visionSubsystem = new VisionSubsystem(gyro);
@@ -86,9 +87,6 @@ public class RobotContainer {
     //TANK DRIVE 
     tankDriveSubsystem.setDefaultCommand(new TankDriveCommand(input, tankDriveSubsystem));
 
-  
-
-    
     //XBOX Controller Buttons 
     new JoystickButton(xboxController, 1).onTrue(Commands.runOnce(()-> input.incrementControllerTranslationSpeed()));
     new JoystickButton(xboxController, 1).onTrue(Commands.runOnce(()-> input.decrementControllerTranslationSpeed()));
