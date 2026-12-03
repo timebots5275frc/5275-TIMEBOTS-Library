@@ -20,12 +20,8 @@ import edu.wpi.first.wpilibj2.command.button.Trigger;
 import frc.robot.Constants.InputConstants;
 import frc.robot.Constants.TankDriveConstants;
 import frc.robot.Commands.SetState;
-import frc.robot.Commands.Drive.SwerveDrive.SwerveDriveCommand;
 import frc.robot.Commands.Drive.TankDrive.TankDriveCommand;
-import frc.robot.Subsystems.IntakeSubsystem;
-import frc.robot.Subsystems.IntakeSubsystem.IntakeState;
 import frc.robot.Subsystems.Drive.TankDriveSubsystem;
-import frc.robot.Subsystems.Drive.Swerve.SwerveDriveSubsystem;
 import frc.robot.Subsystems.GlobalPose.TankGlobalRobotPoseEstimatorSubsystem;
 import frc.robot.Subsystems.Input.Input;
 import frc.robot.Subsystems.Vision.VisionSubsystem;
@@ -39,12 +35,9 @@ import frc.robot.Subsystems.Vision.VisionSubsystem;
 public class RobotContainer {
   // The robot's subsystems and commands are defined here...
 
-  IntakeSubsystem intakeSubsystem;
+  
   TankDriveSubsystem tankDriveSubsystem;
-  SwerveDriveSubsystem swerveDrive;
   VisionSubsystem visionSubsystem;
-  SwerveDriveSubsystem swerveDriveSubsystem;
-
   TankGlobalRobotPoseEstimatorSubsystem tankGlobalPoseEstimator;
   
   Pigeon2 gyro;
@@ -61,19 +54,17 @@ public class RobotContainer {
     
     joystick = new Joystick(InputConstants.JOYSTICK_PORT);
     xboxController = new XboxController(InputConstants.XBOX_CONTROLLER_PORT);
+
     buttonBoard = new GenericHID(InputConstants.BUTTON_BOARD_PORT);
     input = new Input(joystick, xboxController);
     gyro = new Pigeon2(6); //obviouslly set the id to something else
 
-
-    swerveDriveSubsystem = new SwerveDriveSubsystem(gyro);
-    intakeSubsystem = new IntakeSubsystem();
     tankDriveSubsystem = new TankDriveSubsystem();
     visionSubsystem = new VisionSubsystem(gyro);
     
 
     //Pose Estimators
-    tankGlobalPoseEstimator = new TankGlobalRobotPoseEstimatorSubsystem( visionSubsystem, gyro, new DifferentialDriveKinematics(TankDriveConstants.TRACK_WIDTH), () -> tankDriveSubsystem.getLeftDistanceMeters(), () -> tankDriveSubsystem.getRightDistanceMeters());
+    tankGlobalPoseEstimator = new TankGlobalRobotPoseEstimatorSubsystem(visionSubsystem, gyro, new DifferentialDriveKinematics(TankDriveConstants.TRACK_WIDTH), () -> tankDriveSubsystem.getLeftDistanceMeters(), () -> tankDriveSubsystem.getRightDistanceMeters());
     
     
     // Configure the trigger bindings
@@ -92,22 +83,12 @@ public class RobotContainer {
   private void configureBindings() {
     //make sure to actually set the button numbers for the button board and xbox controller, the current numbers are just placeholders
     
-
-    //INTAKE Buttons
-    new JoystickButton(buttonBoard, 0).onTrue(new SetState<IntakeState>(intakeSubsystem, IntakeState.INTAKE));
-    new JoystickButton(buttonBoard, 0).onTrue(new SetState<IntakeState>(intakeSubsystem, IntakeState.NONE));
-    new JoystickButton(buttonBoard, 0).onTrue(new SetState<IntakeState>(intakeSubsystem, IntakeState.OUTTAKE));
-
-    //lowk could just use inline commands, but setstate might be easier to learn instead of lambdas
-    new JoystickButton(buttonBoard, 0).onTrue(Commands.runOnce(()-> intakeSubsystem.setState(IntakeState.INTAKE), intakeSubsystem));
-
     //TANK DRIVE 
     tankDriveSubsystem.setDefaultCommand(new TankDriveCommand(input, tankDriveSubsystem));
 
-    //SWERVE DRIVE
-    swerveDriveSubsystem.setDefaultCommand(new SwerveDriveCommand(swerveDriveSubsystem, input));
-    new JoystickButton(buttonBoard,0).toggleOnTrue(Commands.runOnce(() -> input.toggleFieldRelative())); //toggle field relative driving
+  
 
+    
     //XBOX Controller Buttons 
     new JoystickButton(xboxController, 1).onTrue(Commands.runOnce(()-> input.incrementControllerTranslationSpeed()));
     new JoystickButton(xboxController, 1).onTrue(Commands.runOnce(()-> input.decrementControllerTranslationSpeed()));
@@ -117,6 +98,9 @@ public class RobotContainer {
     //VISION Buttons
     new JoystickButton(xboxController, 1).onTrue(Commands.runOnce(()-> visionSubsystem.setLEDs(true)));
     new JoystickButton(xboxController, 1).onTrue(Commands.runOnce(()-> visionSubsystem.setLEDs(false)));
+
+    new JoystickButton(buttonBoard, 1).onTrue(Commands.runOnce(()-> visionSubsystem.setLEDs(true)));
+    new JoystickButton(buttonBoard, 2).onTrue(Commands.runOnce(()-> visionSubsystem.setLEDs(false)));
 
   }
 
