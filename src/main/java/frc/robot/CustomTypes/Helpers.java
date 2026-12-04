@@ -36,19 +36,19 @@ public class Helpers {
     }
 
     /** Creates a SparkMax that follows leader. Leader is NOT touched. */
-    public static SparkMax InstantiateFollowerMax(MotorData data, SparkMax leader) {
+    public static SparkMax InstantiateFollowerMax(MotorData data, SparkMax leader, boolean invert) {
         SparkMax motor = new SparkMax(data.getID(), SparkLowLevel.MotorType.kBrushless);
         SparkMaxConfig config = data.applyBaseTo(new SparkMaxConfig());
-        config.follow(leader, false);
+        config.follow(leader, invert);
         motor.configure(config, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
         return motor;
     }
 
     /** Creates a SparkFlex that follows leader. Leader is NOT touched. */
-    public static SparkFlex InstantiateFollowerFlex(MotorData data, SparkFlex leader) {
+    public static SparkFlex InstantiateFollowerFlex(MotorData data, SparkFlex leader, boolean invert) {
         SparkFlex motor = new SparkFlex(data.getID(), SparkLowLevel.MotorType.kBrushless);
         SparkFlexConfig config = data.applyBaseTo(new SparkFlexConfig());
-        config.follow(leader, false);
+        config.follow(leader, invert);
         motor.configure(config, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
         return motor;
     }

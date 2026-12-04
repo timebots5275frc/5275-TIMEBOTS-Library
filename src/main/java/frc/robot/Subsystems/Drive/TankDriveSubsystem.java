@@ -10,6 +10,7 @@ import com.revrobotics.spark.SparkBase.ControlType;
 
 
 import com.revrobotics.spark.SparkClosedLoopController;
+import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.SparkMax;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
@@ -21,13 +22,13 @@ import frc.robot.CustomTypes.Helpers;
 
 public class TankDriveSubsystem extends SubsystemBase {
 
-  private SparkMax leftLeaderMotor;
-  private SparkMax rightLeaderMotor;
+  private SparkFlex leftLeaderMotor;
+  private SparkFlex rightLeaderMotor;
 
   @SuppressWarnings("unused")
-  private SparkMax leftFollowerMotor;
+  private SparkFlex leftFollowerMotor;
   @SuppressWarnings("unused")
-  private SparkMax rightFollowerMotor;
+  private SparkFlex rightFollowerMotor;
 
   private SparkClosedLoopController leftMotorController;
   private SparkClosedLoopController rightMotorController;
@@ -41,16 +42,16 @@ public class TankDriveSubsystem extends SubsystemBase {
 
   private void initMotors() {
     //instantaite leaders
-    var leftLeader  = Helpers.InstantiateMax(TankDriveConstants.LEFT_LEADER_DATA);
-    var rightLeader = Helpers.InstantiateMax(TankDriveConstants.RIGHT_LEADER_DATA); 
+    var leftLeader  = Helpers.InstantiateFlex(TankDriveConstants.LEFT_LEADER_DATA);
+    var rightLeader = Helpers.InstantiateFlex(TankDriveConstants.RIGHT_LEADER_DATA); 
     //set values
     leftLeaderMotor = leftLeader.getMotor();
     leftMotorController = leftLeader.getMotorController();
     rightLeaderMotor = rightLeader.getMotor();
     rightMotorController = rightLeader.getMotorController();
     // instantiate followers
-    leftFollowerMotor  = Helpers.InstantiateFollowerMax(TankDriveConstants.LEFT_FOLLOWER_DATA, leftLeaderMotor);
-    rightFollowerMotor = Helpers.InstantiateFollowerMax(TankDriveConstants.RIGHT_FOLLOWER_DATA, rightLeaderMotor);
+    leftFollowerMotor  = Helpers.InstantiateFollowerFlex(TankDriveConstants.LEFT_FOLLOWER_DATA, leftLeaderMotor,true);
+    rightFollowerMotor = Helpers.InstantiateFollowerFlex(TankDriveConstants.RIGHT_FOLLOWER_DATA, rightLeaderMotor,true);
 
     //make tunable
     TankDriveConstants.DRIVE_PID.tunable("Drive", leftLeaderMotor, rightLeaderMotor);
