@@ -17,7 +17,7 @@ public class Constants {
     }
 
     public static final class PigeonConstants {
-      public static final int PIGEON_CAN_ID = 6;
+      public static final int PIGEON_CAN_ID = 9;
     }
 
     //#region Controller Constants
@@ -49,8 +49,8 @@ public class Constants {
 
       //define motor data
       public static final MotorData LEFT_LEADER_DATA = new MotorData(2, DRIVE_FREE_LIMIT, DRIVE_STALL_LIMIT, DRIVE_PID);
-      public static final MotorData LEFT_FOLLOWER_DATA = new MotorData(4, DRIVE_FREE_LIMIT, DRIVE_STALL_LIMIT, DRIVE_PID);
-      public static final MotorData RIGHT_LEADER_DATA = new MotorData(3, DRIVE_FREE_LIMIT, DRIVE_STALL_LIMIT, DRIVE_PID);
+      public static final MotorData LEFT_FOLLOWER_DATA = new MotorData(3, DRIVE_FREE_LIMIT, DRIVE_STALL_LIMIT, DRIVE_PID);
+      public static final MotorData RIGHT_LEADER_DATA = new MotorData(4, DRIVE_FREE_LIMIT, DRIVE_STALL_LIMIT, DRIVE_PID);
       public static final MotorData RIGHT_FOLLOWER_DATA = new MotorData(5, DRIVE_FREE_LIMIT, DRIVE_STALL_LIMIT, DRIVE_PID);
 
 

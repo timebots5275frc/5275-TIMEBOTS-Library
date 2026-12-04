@@ -58,7 +58,7 @@ public class RobotContainer {
 
     buttonBoard = new GenericHID(InputConstants.BUTTON_BOARD_PORT);
     input = new Input(joystick, xboxController);
-    gyro = new Pigeon2(PigeonConstants.PIGEON_CAN_ID); //obviouslly set the id to something else
+    gyro = new Pigeon2(PigeonConstants.PIGEON_CAN_ID); 
 
     tankDriveSubsystem = new TankDriveSubsystem();
     visionSubsystem = new VisionSubsystem(gyro);
