@@ -17,6 +17,7 @@ import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.JoystickButton;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
+import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.robot.Constants.InputConstants;
 import frc.robot.Constants.PigeonConstants;
 import frc.robot.Constants.TankDriveConstants;
@@ -86,6 +87,11 @@ public class RobotContainer {
     
     //TANK DRIVE 
     tankDriveSubsystem.setDefaultCommand(new TankDriveCommand(input, tankDriveSubsystem));
+      //tank sysid
+    new JoystickButton(buttonBoard, 7).whileTrue(Commands.runOnce(()-> tankDriveSubsystem.sysIdQuasistatic(SysIdRoutine.Direction.kForward)));
+    new JoystickButton(buttonBoard, 8).whileTrue(Commands.runOnce(()-> tankDriveSubsystem.sysIdQuasistatic(SysIdRoutine.Direction.kReverse)));
+    new JoystickButton(buttonBoard, 9).whileTrue(Commands.runOnce(()-> tankDriveSubsystem.sysIdDynamic(SysIdRoutine.Direction.kForward)));
+    new JoystickButton(buttonBoard, 10).whileTrue(Commands.runOnce(()-> tankDriveSubsystem.sysIdDynamic(SysIdRoutine.Direction.kReverse)));
 
     //XBOX Controller Buttons 
     new JoystickButton(xboxController, 1).onTrue(Commands.runOnce(()-> input.incrementControllerTranslationSpeed()));
