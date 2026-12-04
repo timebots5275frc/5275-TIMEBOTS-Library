@@ -59,7 +59,7 @@ public class Constants {
       public static final double MAX_Z_ROTATION = 180; // degrees per second
 
       //geomotry
-      public static final double TRACK_WIDTH = 14.5 * MathConstants.INCH_TO_METER; 
+      public static final double TRACK_WIDTH = 22 * MathConstants.INCH_TO_METER; 
       public static final double GEAR_RATIO = 10.71; 
       public static final double WHEEL_DIAMETER = 6 * MathConstants.INCH_TO_METER; 
       public static final double CONVERSION_FACTOR = (60 / (Math.PI * TankDriveConstants.WHEEL_DIAMETER)) * Constants.TankDriveConstants.GEAR_RATIO;// meters per second to rotations per minute
