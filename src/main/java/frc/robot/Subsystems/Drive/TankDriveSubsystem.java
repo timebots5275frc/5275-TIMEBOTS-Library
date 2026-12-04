@@ -97,15 +97,21 @@ public class TankDriveSubsystem extends SubsystemBase {
             },
             // log voltage, position, velocity (sign-corrected so forward = positive)
             log -> {
+              //left motor
               log.motor("drive-left")
-                  .voltage(m_leftVoltage.mut_replace(
-                      leftLeaderMotor.getAppliedOutput() * leftLeaderMotor.getBusVoltage() * leftSign(), Volts))
+                  //log voltage
+                  .voltage(m_leftVoltage.mut_replace(leftLeaderMotor.getAppliedOutput() * leftLeaderMotor.getBusVoltage() * leftSign(), Volts))
+                  //log position
                   .linearPosition(m_leftDistance.mut_replace(getLeftDistanceMeters() * leftSign(), Meters))
+                  //log velocity
                   .linearVelocity(m_leftVelocity.mut_replace(getLeftVelocityMetersPerSecond() * leftSign(), MetersPerSecond));
+              //right motor
               log.motor("drive-right")
-                  .voltage(m_rightVoltage.mut_replace(
-                      rightLeaderMotor.getAppliedOutput() * rightLeaderMotor.getBusVoltage() * rightSign(), Volts))
+                  //log voltage
+                  .voltage(m_rightVoltage.mut_replace(rightLeaderMotor.getAppliedOutput() * rightLeaderMotor.getBusVoltage() * rightSign(), Volts))
+                  //log position
                   .linearPosition(m_rightDistance.mut_replace(getRightDistanceMeters() * rightSign(), Meters))
+                  //log velocity
                   .linearVelocity(m_rightVelocity.mut_replace(getRightVelocityMetersPerSecond() * rightSign(), MetersPerSecond));
             },
             this));
